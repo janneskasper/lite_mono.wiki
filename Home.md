@@ -1,9 +1,12 @@
 # The Lite-Mono depth estimation network
+Original Picture           |  Depth Map
+:-------------------------:|:-------------------------:
+![](https://github.com/janneskasper/lite_mono/blob/main/img/0000000008.jpg)|  ![](https://github.com/janneskasper/lite_mono/blob/main/img/8_original.jpg)
 
 In order to create depth information for images you would normally need stereo cameras or an extra lidar sensor. 
 Lite-Mono ([Lite-Mono github](https://github.com/noahzn/Lite-Mono)) is a monocular depth estimation network. This means the network is able to predict depth information per pixel from single images without using additional hardware. Besides from that, the learning method is self-supervised instead of supervised. This has the benefit that not even the training data has to have depth information ground truth. The only thing the dataset needs in order to be trainable on the network is consecutive images (e.g. a video).
 
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/overview.png" width="50%" align=center />
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/overview.png" width="50%" style="float: right"/>
 
 This self-supervised learning characteristic is achieved by using a second network (Pose-Net) for training which is calculating the relative poses between 3 consecutive input images (it is basically simulating stereo vision). So instead of comparing the output from Lite-Mono with some depth ground truth information the loss is caluclated by comparing the prediction of the Lite-Mono network with the output of the Pose-Net network. 
 
