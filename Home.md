@@ -18,6 +18,12 @@ The authors of the paper ([Lite-Mono paper](https://arxiv.org/pdf/2211.13202.pdf
 ## Implenting CDC blocks and including them in Lite-Mono network
 
 # Results
+             | Kitti Dataset | Close Example | Alternative Example  
+:------------:------------------:|:-------------------------:
+Input | ![](https://github.com/janneskasper/lite_mono/blob/main/img/0000000008.jpg) | ![](https://github.com/janneskasper/lite_mono/blob/main/img/00000000046.jpg) | ![](https://github.com/janneskasper/lite_mono/blob/main/img/00000000076.jpg)
+ Original Model | | |
+Original Model Custom Data | | | 
+NAT Model | | |
 
 # Kitti dataset file format
 Example:\
