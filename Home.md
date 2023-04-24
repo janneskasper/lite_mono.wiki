@@ -46,8 +46,8 @@ Another important step when creating the split file is to remove the first *x* a
 
 With this knowledge we wrote two Python scripts. One to load the custom videos, extract every *x-th* frame, store them in the Kitti dataset file structure and creating the split file. The other one can remove a given number of random scenes from a split file. This is used to make sure the dataset stays approximatly the same size after adding the custom data.
 
-## Replacing CDC with NAT
-We also wanted to investigate the influence of consecutive dilated convolution. In theory this could be done simply by replacing the dilated convolution layers with normal convolution layers and seeing the performance drop. This result is however expected and not interesting, instead we replace the dilated convolution layers with dilated neighborhood attention (DiNAT) layers. For all experiments performed, the batch size was set at 8 instead of 16 (which lite-mono uses) because of VRAM limitations.
+## Replacing CDC with DiNAT
+We also wanted to investigate the influence of consecutive dilated convolution. In theory this could be done simply by replacing the dilated convolution layers with normal convolution layers and seeing the performance drop. This result is however expected and not interesting, instead we replace the Consecutive Dilated Convolution (CDC) modules with Dilated Neighborhood Attention Transformer (DiNAT) modules. For all experiments performed, the batch size was set at 8 instead of 16 (which lite-mono uses) because of VRAM limitations.
 
 #### Comparing Modules
 For the first experiment we wanted to research what kind of module would be the best to replace dilated convolution. The layer that lite-mono uses is displayed in the next figure, compared with the DiNAT layer.
