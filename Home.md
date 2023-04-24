@@ -46,9 +46,40 @@ Another important step when creating the split file is to remove the first *x* a
 
 With this knowledge we wrote two Python scripts. One to load the custom videos, extract every *x-th* frame, store them in the Kitti dataset file structure and creating the split file. The other one can remove a given number of random scenes from a split file. This is used to make sure the dataset stays approximatly the same size after adding the custom data.
 
-## Implenting CDC blocks and including them in Lite-Mono network
+## Replacing CDC with NAT
+We also wanted to investigate the influence of consecutive dilated convolution. In theory this could be done simply by replacing the dilated convolution layers with normal convolution layers and seeing the performance drop. This result is however expected and not interesting, instead we replace the dilated convolution layers with dilated neighborhood attention (DiNAT) layers. For all experiments performed, the batch size was set at 8 instead of 16 (which lite-mono uses) because of VRAM limitations.
 
-# Results
+#### Comparing Modules
+For the first experiment we wanted to research what kind of module would be the best to replace dilated convolution. The layer that lite-mono uses is displayed in the next figure, compared with the DiNAT layer.
+
+Dilated Convolution           |  Dilated Neighborhood Attention
+:-------------------------:|:-------------------------:
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="50%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="50%"/>
+
+The module from lite-mono has additional linear layers (1×1 point-wise) and a non-linear activation function (GELU). Since we wanted to test whether these had any influence we tried to combine the DiNAT module with these extra layers. We also tested this combined module in two different ways: for the first combination we used layernorm and for the second combination we used batchnorm.
+
+For the 4 different layers we trained the model for 10 epochs. We decided to decrease the learning rate faster to reach a higher performance. Normally after 10 epochs the learning rate would be 0.000078, while now it went down to 0.000029.
+
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/Layers10Epochs.png" width="80%"/>
+
+From these results we can see that DiNAT without additional linear layers could outperform dilated convolution, or at least it could be trained faster.
+
+#### Comparing Normalization
+Since we were not sure what kind of normalization would best fit the DiNAT module, we decided to train the module with batch norm, layer norm and group norm for 5 epochs and see which model performed best. The results for this experiment can be seen in the graph below.
+
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/NormCompared.png" width="80%"/>
+
+From this graph we can see that the DiNAT module with layer normalization, as expected, performs the best. The dilated neighborhood attention transformer architecture by [Ali Hassani and Humphrey Shi](https://arxiv.org/abs/2209.15001) originally uses layer normalization.
+
+#### Comparing DiNAT to DConv
+For the last experiment we trained the model over 50 epochs with DiNAT modules instead of CDC modules. The scores were substantially lower than the original model, therefore we decided to also train the default model over 50 epochs with the batch size at 8. The results can be seen in the graph below, the scores of the original model are added as a straight line since these only show the results of the best model from lite-mono.
+
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/NATvsDC50.png" width="80%"/>
+
+Finally we can say that dilated neighborhood attention achieves similar scores to dilated convolution with a batch size at 8. We do not know how the model would perform with a batch size of 16, however we estimate it to still be worse than lite-mono's model. DiNAT uses layer normalization, which is unaffected by batch size, while batch normalization (used by lite-mono) is.
+
+
+# Testing
 
 In the following table we show the example results from the original model and the 2 options. 
 
