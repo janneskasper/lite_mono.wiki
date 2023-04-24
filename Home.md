@@ -93,3 +93,5 @@ In the following table we show the example results from the original model and t
 # Future work
 
 We have shown that replacing a part of the Kitti dataset with other scenes can improve the performance on different scenes without losing performance on the original Kitti scenes. A very interesting question for future research is how many different scenes the network can learn while maintaining decent accuracy until the data gets too complex for the model. Meaning the model is underfitting the data because it dosent have enough parameters to explain all the different scenes in detail. For this research one would need a lot of data for every scene to learn and additionally one needs the ground truth information to evaluate the precision on each scene.
+
+We have also looked at how dilated convolution could be replaced with dilated neighborhood attention, it might be interesting to test the model's performance when a batch size of 16 is used. Another point of interest is to see how the model with DiNAT modules generalizes on a different dataset compared to the model with CDC modules.
