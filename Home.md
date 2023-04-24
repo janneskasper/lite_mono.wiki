@@ -54,7 +54,7 @@ For the first experiment we wanted to research what kind of module would be the 
 
 Dilated Convolution           |  Dilated Neighborhood Attention
 :-------------------------:|:-------------------------:
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="50%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="50%"/>
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="60%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="100%"/>
 
 The module from lite-mono has additional linear layers (1×1 point-wise) and a non-linear activation function (GELU). Since we wanted to test whether these had any influence we tried to combine the DiNAT module with these extra layers. We also tested this combined module in two different ways: for the first combination we used layernorm and for the second combination we used batchnorm.
 
