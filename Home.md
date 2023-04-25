@@ -60,21 +60,21 @@ The module from lite-mono has additional linear layers (1×1 point-wise) and a n
 
 For the 4 different layers we trained the model for 10 epochs. We decided to decrease the learning rate faster to reach a higher performance. Normally after 10 epochs the learning rate would be 0.000078, while now it went down to 0.000029.
 
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/ModulesTestedOver10Epochs.png" width="80%"/>
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/ModulesTestedOver10Epochs.png" width="100%"/>
 
 From these results we can see that DiNAT without additional linear layers could outperform dilated convolution, or at least it could be trained faster.
 
 #### Comparing Normalization
 Since we were not sure what kind of normalization would best fit the DiNAT module, we decided to train the module with batch norm, layer norm and group norm for 5 epochs and see which model performed best. The results for this experiment can be seen in the graph below.
 
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/NormalizationComparedOver5Epochs.png" width="80%"/>
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/NormalizationComparedOver5Epochs.png" width="100%"/>
 
 From this graph we can see that the DiNAT module with layer normalization, as expected, performs the best. The dilated neighborhood attention transformer architecture by [Ali Hassani and Humphrey Shi](https://arxiv.org/abs/2209.15001) originally uses layer normalization.
 
 #### Comparing DiNAT to DConv
 For the last experiment we trained the model over 50 epochs with DiNAT modules instead of CDC modules. The scores were substantially lower than the original model, therefore we decided to also train the default model over 50 epochs with the batch size at 8. The results can be seen in the graph below, the scores of the original model are added as a straight line since these only show the results of the best model from lite-mono.
 
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/NATvsDConvOver50Epochs.png" width="80%"/>
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/NATvsDConvOver50Epochs.png" width="100%"/>
 
 Finally we can say that dilated neighborhood attention achieves similar scores to dilated convolution with a batch size at 8. We do not know how the model would perform with a batch size of 16, however we estimate it to still be worse than lite-mono's model. DiNAT uses layer normalization, which is unaffected by batch size, while batch normalization (used by lite-mono) is.
 
