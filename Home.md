@@ -54,7 +54,7 @@ For the first experiment we wanted to research what kind of module would be the 
 
 Dilated Convolution           |  Dilated Neighborhood Attention | Combination
 :-------------------------:|:-------------------------:|:-------------------------:
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="60%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="100%"/> | <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT+Linear_Module.png" width="60%"/>
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="60%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="100%"/> | <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT+Linear_Module.png" width="75%"/>
 
 
 For the 4 different layers we trained the model for 10 epochs. We decided to decrease the learning rate faster to reach a higher performance. Normally after 10 epochs the learning rate would be 0.000078, while now it went down to 0.000029.
