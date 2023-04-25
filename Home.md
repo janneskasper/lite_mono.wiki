@@ -50,13 +50,12 @@ With this knowledge we wrote two Python scripts. One ([add_custom_data.py](datas
 We also wanted to investigate the influence of consecutive dilated convolution. In theory this could be done simply by replacing the dilated convolution layers with normal convolution layers and seeing the performance drop. This result is however expected and not interesting, instead we replace the Consecutive Dilated Convolution (CDC) modules with Dilated Neighborhood Attention Transformer (DiNAT) modules. For all experiments performed, the batch size was set at 8 instead of 16 (which lite-mono uses) because of VRAM limitations.
 
 #### Comparing Modules
-For the first experiment we wanted to research what kind of module would be the best to replace dilated convolution. The layer that lite-mono uses is displayed in the next figure, compared with the DiNAT layer.
+For the first experiment we wanted to research what kind of module would be the best to replace dilated convolution. The layer that lite-mono uses is displayed in the next figure, compared with the DiNAT layer. The module from lite-mono has additional linear layers (1×1 point-wise) and a non-linear activation function (GELU). Since we wanted to test whether these had any influence we tried to combine the DiNAT module with these extra layers. We also tested this combined module in two different ways: for the first combination we used layernorm and for the second combination we used batchnorm.
 
-Dilated Convolution           |  Dilated Neighborhood Attention
-:-------------------------:|:-------------------------:
-<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="60%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="100%"/>
+Dilated Convolution           |  Dilated Neighborhood Attention | Combination
+:-------------------------:|:-------------------------:|:-------------------------:
+<img src="https://github.com/janneskasper/lite_mono/blob/main/img/CDC_Module.png" width="60%"/>|  <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT_module.png" width="100%"/> | <img src="https://github.com/janneskasper/lite_mono/blob/main/img/NAT+Linear_Module.png" width="60%"/>
 
-The module from lite-mono has additional linear layers (1×1 point-wise) and a non-linear activation function (GELU). Since we wanted to test whether these had any influence we tried to combine the DiNAT module with these extra layers. We also tested this combined module in two different ways: for the first combination we used layernorm and for the second combination we used batchnorm.
 
 For the 4 different layers we trained the model for 10 epochs. We decided to decrease the learning rate faster to reach a higher performance. Normally after 10 epochs the learning rate would be 0.000078, while now it went down to 0.000029.
 
