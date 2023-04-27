@@ -89,9 +89,9 @@ For the last experiment we trained the model over 50 epochs with DiNAT modules i
 Finally we can say that dilated neighborhood attention achieves similar scores to dilated convolution with a batch size at 8. We do not know how the model would perform with a batch size of 16, however we estimate it to still be worse than lite-mono's model. DiNAT uses layer normalization, which is unaffected by batch size, while batch normalization (used by lite-mono) is.
 
 
-# Testing
+# Test Results
 
-In the following table we show the example results from the original model and the 2 options. 
+In the following table we show the example results from the original model (from now on "model 1), the model trained on our custom dataset (from now on "model 2") and the neighborhood attention trained on the Kitti dataset (from now on "model 3"). We chose to test our models in 3 different scenes. One is from the original Kitti dataset (from now on "scene 1"), the other one is close to the Kitti dataset (from now on "scene 2") and one completely different scene from some stairs in our custom dataset addition (from now on "scene 3").
 
 |              | Kitti Dataset      | Close to Kitti Example             | Alternative Example  |
 |:------------:|:------------------:|:-------------------------:|:-------------:|
@@ -99,6 +99,13 @@ In the following table we show the example results from the original model and t
 |Original model with Kitti |<img src="https://github.com/janneskasper/lite_mono/blob/main/img/8_original.jpg" width="100%"/>| <img src="https://github.com/janneskasper/lite_mono/blob/main/img/46_original.jpg" width="50%"/>| <img src="https://github.com/janneskasper/lite_mono/blob/main/img/76_original.jpg" width="50%"/>|
 |Original model with modified Kitti |<img src="https://github.com/janneskasper/lite_mono/blob/main/img/8_custom.jpg" width="100%"/>| <img src="https://github.com/janneskasper/lite_mono/blob/main/img/46_custom.jpg" width="50%"/>| <img src="https://github.com/janneskasper/lite_mono/blob/main/img/76_custom.jpg" width="50%"/>|
 |NAT model with Kitti |<img src="https://github.com/janneskasper/lite_mono/blob/main/img/Jannes1nat_disp.jpeg" width="100%"/>| <img src="https://github.com/janneskasper/lite_mono/blob/main/img/Jannes2nat_disp.jpeg" width="50%"/>| <img src="https://github.com/janneskasper/lite_mono/blob/main/img/Jannes3nat_disp.jpeg" width="50%"/>|
+
+Model 1 performed surprisingly well on scene 2 which means that the generalization is not as bad as suspected. It even detects the stairs in scene 3 to some extend. But one can see that the door and everything around the stairs in scene 3 are not very well estimated by model 1. Model 2 on the other hand detects more details in the background of scene 2 and additionally understands the depth of the door in scene 3. We expected model 2 to be better in scene 2 and 3 because it has seen these scenes during training. But the effect is significant given that there were only around 50 - 100 images used for scene 3 which is not a lot compared to the 40.000 images of Kitti.
+
+Since we have depth data from the Kitti dataset we ran the evaluation in order to check if we lost accuracy on the original scene
+.... RESULTS .....
+
+Since we wanted to research whether the adding new data can help generalizing to new scenes we can say this part of our project was successful.
 
 # Future work
 
