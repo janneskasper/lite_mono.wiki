@@ -8,6 +8,14 @@
     - E-Mail: j.kasper@student.tudelft.nl
     - Contribution: Custom Kitti dataset and scene research
 
+# Table of Contents
+1. [The Lite-Mono depth estimation network](#the-lite-mono-depth-estimation-network)
+2. [Enhancing and researching the ability of Lite-Mono to generalize to new scenes](#Enhancing-and-researching-the-ability-of-Lite-Mono-to-generalize-to-new-scenes)
+3. [Modifying the Kitti dataset with custom scenes](Modifying-the-Kitti-dataset-with-custom-scenes)
+4. [Replacing CDC with DiNAT](Replacing-CDC-with-DiNAT)
+5. [Test Results](Test-Results)
+6. [Future Work](Future-work)
+
 # The Lite-Mono depth estimation network
 Original Picture           |  Depth Map
 :-------------------------:|:-------------------------:
