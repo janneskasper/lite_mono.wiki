@@ -63,7 +63,7 @@ Where:
 
 Another important step when creating the split file is to remove the first *x* and last *x* frame ids from every scene (e.g. available frame in scene 0-100 -> for *x=1* avaiable frames in split file: 1-99). We need to do this because the Pose-Net uses the prior and following frames for every training step (e.g. current frame id 50 -> used frames: 49,50,51 for *x=1*). This can vary depending on how the Pose-Net training is configured.
 
-With this knowledge we wrote two Python scripts. One ([add_custom_data.py](datasets/add_custom_data.py)) to load the custom videos, extract every *x-th* frame, store them in the Kitti dataset file structure and creating the split files for validation and training. The other one ([edit_data_split.py](datasets/edit_data_split.py)) can remove a given number of random scenes from a split file. This is used to make sure the dataset stays approximatly the same size after adding the custom data.
+With this knowledge we wrote two Python scripts. One ([add_custom_data.py](https://github.com/janneskasper/lite_mono/blob/main/datasets/add_custom_data.py)) to load the custom videos, extract every *x-th* frame, store them in the Kitti dataset file structure and creating the split files for validation and training. The other one ([edit_data_split.py](https://github.com/janneskasper/lite_mono/blob/main/datasets/edit_data_split.py)) can remove a given number of random scenes from a split file. This is used to make sure the dataset stays approximatly the same size after adding the custom data.
 
 We took our videos with a standard smartphone camera in 60 FPS and extracted every 3rd image to use in the custom dataset. All taken videos together provide 13 new scenes and a total of 3000 train and 800 validation images.  
 
