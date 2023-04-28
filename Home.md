@@ -1,3 +1,13 @@
+# Contributing members: Group 1
+- Pascal Benschop
+    - Student ID: 5052270
+    - E-Mail: p.benschop@student.tudelft.nl
+    - Contribution: CDC replacement and NAT research
+- Jannes Kasper
+    - Student ID: 5847281
+    - E-Mail: j.kasper@student.tudelft.nl
+    - Contribution: Custom Kitti dataset and scene research
+
 # The Lite-Mono depth estimation network
 Original Picture           |  Depth Map
 :-------------------------:|:-------------------------:
