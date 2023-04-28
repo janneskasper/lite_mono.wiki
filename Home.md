@@ -105,13 +105,20 @@ In the following table we show the example results from the original model (from
 
 Model 1 performed surprisingly well on scene 2 which means that the generalization is not as bad as suspected. It even detects the stairs in scene 3 to some extend. But one can see that the door and everything around the stairs in scene 3 are not very well estimated by model 1. Model 2 on the other hand detects more details in the background of scene 2 and additionally understands the depth of the door in scene 3. We expected model 2 to be better in scene 2 and 3 because it has seen these scenes during training. But the effect is significant given that there were only around 50 - 100 images used for scene 3 which is not a lot compared to the 40.000 images of Kitti.
 
-Since we have depth data from the Kitti dataset we ran the evaluation in order to check if we lost accuracy on the original scene
-.... RESULTS .....
+Since we have depth data from the Kitti dataset we ran some evaluation in order to check if we lost accuracy on the original Kitti scenes.
 
-Since we wanted to research whether the adding new data can help generalizing to new scenes we can say this part of our project was successful.
+|     |   abs_rel |   sq_rel |     rmse | rmse_log |       a1 |       a2 |       a3 | 
+|:----:|:--------:|:---------:|:-------:|:-------:|:-------:|:-------:|:-------:|
+| Original Model | 0.125  |   0.972  |   5.049  |   0.205  |   0.856  |   0.951  |   0.978  |
+| Custom Trained Model |  0.128  |  0.963  |   5.011  |   0.206  |   0.852  |   0.950  |   0.977  |
+| Downloaded Weights |   0.107 |   0.764  |   4.559  |   0.183  |   0.886  |   0.963  |   0.983  |
+
+As we can see in the table above our custom trained model did not lose accuracy compared to the "Original Model". If we compare our performance to "Downloaded Weights" (provided by the authors) our trained models perform a little worse due to the training with a smaller batch size. 
+
+Since we wanted to research whether the adding new data can help generalizing to new scenes while maintaining accuracy in the original scene we can say this part of our project was successful.
 
 # Future work
 
-We have shown that replacing a part of the Kitti dataset with other scenes can improve the performance on different scenes without losing performance on the original Kitti scenes. A very interesting question for future research is how many different scenes the network can learn while maintaining decent accuracy until the data gets too complex for the model. Meaning the model is underfitting the data because it dosent have enough parameters to explain all the different scenes in detail. For this research one would need a lot of data for every scene to learn and additionally one needs the ground truth information to evaluate the precision on each scene.
+We have shown that replacing a part of the Kitti dataset with other scenes can improve the performance on different scenes without losing performance on the original Kitti scenes. A very interesting question for future research is how many different scenes the network can learn while maintaining decent accuracy until the data gets too complex for the model. Meaning the model is underfitting the data because it dosen't have enough parameters to explain all the different scenes in detail. For this research one would need a lot of data for every scene to learn and additionally one needs the ground truth information to evaluate the precision on each scene.
 
 We have also looked at how dilated convolution could be replaced with dilated neighborhood attention, it might be interesting to test the model's performance when a batch size of 16 is used. Another point of interest is to see how the model with DiNAT modules generalizes on a different dataset compared to the model with CDC modules.
