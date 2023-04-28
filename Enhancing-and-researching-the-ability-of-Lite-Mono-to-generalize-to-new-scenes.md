@@ -109,8 +109,8 @@ Since we have depth data from the Kitti dataset we ran some evaluation in order 
 
 |     |   abs_rel |   sq_rel |     rmse | rmse_log |       a1 |       a2 |       a3 | 
 |:----:|:--------:|:---------:|:-------:|:-------:|:-------:|:-------:|:-------:|
-| Original Model | 0.125  |   0.972  |   5.049  |   0.205  |   0.856  |   0.951  |   0.978  |
-| Custom Trained Model |  0.128  |  0.963  |   5.011  |   0.206  |   0.852  |   0.950  |   0.977  |
+| Model 1 | 0.125  |   0.972  |   5.049  |   0.205  |   0.856  |   0.951  |   0.978  |
+| Model 2 |  0.128  |  0.963  |   5.011  |   0.206  |   0.852  |   0.950  |   0.977  |
 | Downloaded Weights |   0.107 |   0.764  |   4.559  |   0.183  |   0.886  |   0.963  |   0.983  |
 
 As we can see in the table above our custom trained model did not lose accuracy compared to the "Original Model". If we compare our performance to "Downloaded Weights" (provided by the authors) our trained models perform a little worse due to the training with a smaller batch size. 
